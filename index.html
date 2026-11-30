@@ -851,6 +851,16 @@ window.llApplyTheme = function (pref) {
     background:var(--accent-grad);color:var(--on-accent);border:none;border-radius:var(--r-sm);padding:11px;box-shadow:var(--accent-glow);transition:filter .2s ease;
   }
   .loginbtn:hover{filter:brightness(1.08)}
+  /* Company Google sign-in (2026-11-30): a plain secondary button above the email field, then an "or" rule. */
+  .lggoogle{
+    width:100%;min-height:42px;font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.02em;cursor:pointer;
+    background:var(--glass-2);color:var(--ink);border:1px solid var(--hairline-dark);border-radius:var(--r-sm);padding:11px;transition:border-color .2s ease;
+  }
+  .lggoogle:hover{border-color:var(--clay)}   /* keyboard focus = the page-wide :focus-visible ring; never outline:none here */
+  .lggoogle:disabled{opacity:.6;cursor:default}
+  .lgnote{font-size:.74rem;color:var(--ink-soft);margin-top:8px}
+  .lgor{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:.74rem;color:var(--ink-soft)}
+  .lgor::before,.lgor::after{content:'';flex:1;height:1px;background:var(--hairline-dark)}
   .loginerr{font-size:.78rem;color:var(--clay);margin-top:12px;min-height:1.1em}
   .signout{
     font-family:var(--sans);font-size:.72rem;font-weight:600;color:var(--ink-soft);cursor:pointer;
@@ -2006,6 +2016,10 @@ window.llApplyTheme = function (pref) {
     <div class="eyebrow">Live Furnished &middot; Portfolio Operations</div>
     <h1>The Leasing <em>Ledger</em></h1>
     <div id="lg-email" class="lgstep">
+      <!-- Company Google sign-in (2026-11-30): type="button", so it never submits the email form. -->
+      <button type="button" class="lggoogle" id="lg-google">Sign in with Google</button>
+      <div class="lgnote">For Live Furnished Google accounts. No authenticator needed.</div>
+      <div class="lgor" id="lg-or">or</div>
       <div class="loginhint">Sign in with your work email. We&rsquo;ll email you an 8-digit code.</div>
       <input type="email" id="loginemail" placeholder="you@livefurnished.ca" autocomplete="email" inputmode="email" spellcheck="false">
       <button type="submit" class="loginbtn">Email me a code &rarr;</button>
@@ -4787,7 +4801,7 @@ window.llApplyTheme = function (pref) {
   // the library has refreshed — that is not a sign-out, and bouncing people to the
   // authenticator screen for it would read as "the dashboard keeps logging me out".
   // A 401 that names a terminal code (NOT_ON_TEAM, SESSION_EXPIRED, PASSWORD_LOGIN,
-  // MFA_REQUIRED) is never retried — the server has already said what the next step is.
+  // GOOGLE_NOT_COMPANY, MFA_REQUIRED) is never retried — the server has already said what the next step is.
   function withBearer(h){
     h = h || {};
     return sbJwt().then(function(jwt){ h['Authorization'] = 'Bearer ' + jwt; return h; });
@@ -10145,11 +10159,12 @@ window.llApplyTheme = function (pref) {
   // the boot path throwing. Session lives in localStorage ledger_sbauth_v1 (30-day cap
   // server-side, SESSION_MAX_AGE_S); the authenticator step is required on every device.
   var AUTH_ON = true;   // kill switch is historical: with no password tier, false = nobody can sign in
+  var SB_HOST = 'https://yplsskzukmnvdnkzlygt.supabase.co';
+  var SB_PUB = 'sb_publishable_hZwchKfWmHkmwQnEcRbSMQ_iroWbwxr';   // publishable key — public by design
   var SB = null;
   if (AUTH_ON && typeof supabase !== 'undefined' && supabase.createClient) {
     try {
-      SB = supabase.createClient('https://yplsskzukmnvdnkzlygt.supabase.co',
-        'sb_publishable_hZwchKfWmHkmwQnEcRbSMQ_iroWbwxr',   // publishable key — public by design
+      SB = supabase.createClient(SB_HOST, SB_PUB,
         { auth: { storageKey: 'ledger_sbauth_v1', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     } catch (e) { SB = null; }
   }
@@ -10204,12 +10219,88 @@ window.llApplyTheme = function (pref) {
       return lgAfterSession();
     }).catch(function(e){ lgBusy(false); lgErr('That code didn\u2019t verify \u2014 ' + String(e && e.message || e) + '. Request a new one if it has expired.'); });
   }
+  // ── Company Google sign-in (business owner 2026-11-30). A team member with a company Google account needs no
+  // authenticator; the SERVER decides that (it reads a stamp in the token), never this page. The page only (1) sends
+  // the browser to Google, (2) on the way back skips the authenticator step for a session that opened with Google
+  // and asks /user/hello, which answers ok or GOOGLE_NOT_COMPANY, (3) says so in plain words. The email-code flow
+  // above is untouched. LG_GOOGLE_TRY remembers, for this tab only, that the trip to Google was started here, so a
+  // refusal that comes back in the URL (no session) is not mistaken for an expired emailed link.
+  var LG_GOOGLE_MSG = 'This Google account is not a company account on the team list. Use your email code instead.';
+  var LG_GOOGLE_OFF_MSG = 'Google sign-in isn\u2019t switched on yet. Use your email code instead.';
+  var LG_GOOGLE_TRY = 'ledger_google_try_v1';
+  function lgGoogle(){
+    if (!SB){ lgErr('Sign-in is unavailable: the auth library did not load. Reload the page.'); return; }
+    lgBusy(true); lgErr('Opening Google\u2026');
+    // Auth's own public settings say whether the Google provider is on. While it is off, Auth would answer the trip
+    // with a bare error page on its own address, so the page says "not switched on yet" and stays put. Only an
+    // explicit false stops the trip: a failed read goes on to Google as before.
+    fetch(SB_HOST + '/auth/v1/settings', { headers: { apikey: SB_PUB } }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(e){
+      console.error('auth settings read failed (going on to Google)', e); return null;
+    }).then(function(j){
+      if (j && j.external && j.external.google === false){ lgBusy(false); lgErr(LG_GOOGLE_OFF_MSG); return; }
+      // the marker also carries a ?go= link, which the fixed way back (PAGE_URL) cannot; lgGoogleReturn puts it back
+      try { sessionStorage.setItem(LG_GOOGLE_TRY, /[?&]go=/.test(location.search || '') ? String(location.search) : '1'); } catch (e) {}
+      // prompt=select_account: Google always shows its account chooser, so a browser signed in to a personal account
+      // does not use it silently. On success the browser leaves for Google and this promise never matters.
+      return SB.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: PAGE_URL, queryParams: { prompt: 'select_account' } } }).then(function(r){
+        if (r && r.error) throw r.error;
+      });
+    }).catch(function(e){
+      try { sessionStorage.removeItem(LG_GOOGLE_TRY); } catch (e2) {}
+      console.error('google sign-in could not start', e);
+      lgBusy(false); lgErr('Could not open Google sign-in: ' + String(e && e.message || e) + '. Use your email code instead.');
+    });
+  }
+  // Did this session open with a social sign-in? Read from the access token's own amr (display logic only: the
+  // server checks the same claim on a verified token). Anything unreadable = no.
+  function lgTokViaOauth(tok){
+    try {
+      var p = String(tok || '').split('.')[1] || '';
+      p = p.replace(/-/g, '+').replace(/_/g, '/');
+      while (p.length % 4) p += '=';
+      var amr = (JSON.parse(atob(p)) || {}).amr;
+      if (!amr || !amr.length) return false;
+      for (var i = 0; i < amr.length; i++) if (amr[i] && amr[i].method === 'oauth') return true;
+      return false;
+    } catch (e) { return false; }
+  }
+  // Boot, no session: did Google sign-in just come back refused? Auth puts error / error_code in the URL (sign-ups
+  // are off, so an account it does not know is refused there). Returns the message to show ('' = nothing to say)
+  // and takes those three names out of the address bar; a ?go= link beside them is kept.
+  function lgGoogleReturn(){
+    var mark = '';
+    try { mark = sessionStorage.getItem(LG_GOOGLE_TRY) || ''; sessionStorage.removeItem(LG_GOOGLE_TRY); } catch (e) {}
+    var tried = mark !== '';
+    // the error may sit in the query, in the fragment, or both: read both (this runs BEFORE the boot wipes the fragment)
+    var all = String(location.search || '') + '&' + String(location.hash || '').replace(/^#/, '');
+    var m = /(?:^|[?&])error_code=([^&]*)/.exec(all), hasErr = /(?:^|[?&])error(?:_code|_description)?=/.test(all);
+    var notOurs = function(kv){ return kv && !/^(error|error_code|error_description|code|state)=/.test(kv); };
+    var keep = String(location.search || '').replace(/^\?/, '').split('&').filter(notOurs), back = false;
+    // a ?go= link the trip was started with comes back: into the address bar and, parsed by the same closed-vocabulary
+    // reader as at boot, into pendingLink (it was captured before this ran, from an address that no longer had it)
+    if (mark.charAt(0) === '?' && !/[?&]go=/.test(location.search || '')){
+      keep = mark.slice(1).split('&').filter(notOurs); back = true;
+      try { if (!pendingLink) pendingLink = dlParse('?' + keep.join('&')); } catch (e) { console.error('deep link restore failed', e); }
+    }
+    if (hasErr || back){
+      try { history.replaceState(null, '', location.pathname + (keep.length ? '?' + keep.join('&') : '')); } catch (e) { console.error('address tidy failed', e); }
+    }
+    if (!hasErr) return '';
+    if (!tried) return '';   // an emailed link that failed: the email step, as before
+    return (m && m[1] === 'signup_disabled') ? LG_GOOGLE_MSG : 'Google sign-in did not finish. Try again, or use your email code instead.';
+  }
   // With a session in hand, the MFA level decides the next step.
   function lgAfterSession(){
     return SB.auth.mfa.getAuthenticatorAssuranceLevel().then(function(r){
       var lvl = r && r.data;
       if (lvl && lvl.currentLevel === 'aal2'){ bootPrefire(); return lgHello(); }
-      return lgMfaStart();
+      // a session that opened with Google never goes to the authenticator: the handshake says in or not
+      return sbJwt().then(function(tok){
+        // no bootPrefire here: on a remembered device its early /stats would be refused first and its plain
+        // "not a company account" would beat hello's "not switched on yet" (review L1)
+        if (lgTokViaOauth(tok)) return lgHello();
+        return lgMfaStart();
+      });
     });
   }
   // B3 (2026-10-17): the first data fetch no longer waits for the /user/hello round trip (one fresh
@@ -10324,6 +10415,7 @@ window.llApplyTheme = function (pref) {
       if (code === 'NOT_ON_TEAM') lgErr(String(j.email || 'That email') + ' isn\u2019t on the team list \u2014 an admin needs to add you first (Today \u2192 Team & sign-ins).');
       else if (code === 'SESSION_EXPIRED') lgErr('Your session reached its 30-day limit \u2014 sign in again.');
       else if (code === 'PASSWORD_LOGIN') lgErr('Password sign-ins aren\u2019t accepted \u2014 use the emailed code.');
+      else if (code === 'GOOGLE_NOT_COMPANY') lgErr(j && j.google_off ? LG_GOOGLE_OFF_MSG : LG_GOOGLE_MSG);
       else lgErr('Please sign in again.');
     }).catch(function(e){
       if (gen !== authGen) { console.warn('stale /user/hello failure dropped (signed out meanwhile)', e); return; }   // S8
@@ -19277,6 +19369,7 @@ window.llApplyTheme = function (pref) {
     showLogin(); loginStep('email');
     if (code === 'SESSION_EXPIRED') lgErr('Your session reached its 30-day limit \u2014 sign in again.');
     else if (code === 'NOT_ON_TEAM') lgErr('Your sign-in is no longer on the team list.');
+    else if (code === 'GOOGLE_NOT_COMPANY') lgErr(LG_GOOGLE_MSG);
   }
   function startApp(){
     el('login').style.display = 'none';
@@ -19543,6 +19636,7 @@ window.llApplyTheme = function (pref) {
       if (step === 'email') lgSend(); else if (step === 'code') lgVerifyCode(); else lgMfaVerify();
     });
     var back = el('lg-back'); if (back) back.addEventListener('click', function(ev){ ev.preventDefault(); loginStep('email'); });
+    var goog = el('lg-google'); if (goog) goog.addEventListener('click', function(ev){ ev.preventDefault(); lgGoogle(); });
     var so = el('lg-signout'); if (so) so.addEventListener('click', function(ev){ ev.preventDefault(); lgSignOutLocal(); loginStep('email'); });
   })();
   el('signout').addEventListener('click', function(){
@@ -19604,9 +19698,10 @@ window.llApplyTheme = function (pref) {
     lgErr('Sign-in is unavailable: the auth library did not load. Reload the page.');
   } else {
     SB.auth.getSession().then(function(r){
+      var gmsg = lgGoogleReturn();   // FIRST: it reads an error from the fragment too; also clears the this-tab marker
       if (/access_token=|refresh_token=|type=magiclink|error=/.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
       var sess = r && r.data && r.data.session;
-      if (!sess){ showLogin(); loginStep('email'); return; }
+      if (!sess){ showLogin(); loginStep('email'); if (gmsg) lgErr(gmsg); return; }
       lgEmail = (sess.user && sess.user.email) || '';
       return lgAfterSession();
     }).catch(function(e){

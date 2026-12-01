@@ -1,0 +1,187 @@
+<!doctype html>
+<!--
+  LF Live: the consent page for the claude.ai connector (LF-LIVE-1, 2026-11-30).
+  Source of truth: supabase/functions/lf-live/consent/connect.html in the SupaBase repo. Copied by hand to the Pages repo
+  as connect.html (Reports/lf-live-connector-setup.md). NOT generated from html.ts and not part of the Ledger page.
+
+  Supabase Auth's OAuth server sends the browser here with ?authorization_id=…  The page signs the person in with Google
+  (or reuses this browser's Ledger session), shows what is being approved and for which account, and approves or denies.
+  It holds no secret (the key below is the publishable key, public by design) and makes no decision the function relies
+  on: lf-live re-checks the token, the client and the email allow-list on every call.
+  Rules: never auto-approves; shows the signed-in email; refuses any client or redirect address other than the LF Live
+  one; renders nothing inside a frame; writes text with textContent only.
+
+  THIS FILE IS THE SOURCE, NOT THE FILE TO PUBLISH. It carries two placeholders: the SRI value on the script tag and
+  the hash of the inline script in the Content-Security-Policy (which names the one library file and that one hash:
+  no blanket CDN, no inline allowance). consent/prepare-page.mjs fills both and writes the file for the Pages repo
+  (setup note, step 4). Published as it is here, the browser blocks both scripts and the page stays blank.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js 'sha256-vHtHQ7O3lY1czyXErHxv3N802jB3dA8B/8m1SbCUOz0='; style-src 'unsafe-inline'; connect-src https://yplsskzukmnvdnkzlygt.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Connect LF Live</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#ffffff; --ink:#1c1b18; --muted:#5f5c55; --line:#dcd8cf; --accent:#1c1b18; --accent-ink:#ffffff; --warn:#8a2a1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14151a; --card:#1d1f27; --ink:#f0eee8; --muted:#a9a59b; --line:#343743; --accent:#f0eee8; --accent-ink:#14151a; --warn:#ff9c8a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:30rem; margin:0 auto; padding:2.5rem 1rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.5rem; }
+  h1 { font-size:1.35rem; margin:0 0 .75rem; }
+  p { margin:.6rem 0; overflow-wrap:anywhere; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .warn { color:var(--warn); }
+  dl { margin:1rem 0; }
+  dt { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; margin-top:.7rem; }
+  dd { margin:0; overflow-wrap:anywhere; }
+  .row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.25rem; }
+  button { font:inherit; padding:.7rem 1.1rem; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; min-height:44px; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  [hidden] { display:none !important; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js" integrity="sha384-3wY11tldQ5+yWqAvmTN4XtQvnjoTva0cV15O/O/O5NTtp0ivVopSzLOzsVXWZse9" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+  <div class="card" id="card" hidden>
+    <h1 id="title">Connect LF Live</h1>
+    <p id="msg">Checking…</p>
+    <dl id="facts" hidden>
+      <dt>Signed in as</dt><dd id="f-email"></dd>
+      <dt>App asking</dt><dd id="f-app"></dd>
+      <dt>Sends you back to</dt><dd id="f-redirect"></dd>
+      <dt>What it can do</dt><dd>Read live Buildium and RingCentral records as you. It cannot change anything.</dd>
+    </dl>
+    <p id="own" hidden><strong>Only approve if you pressed Connect in your own Claude a moment ago.</strong> If someone sent you a link to this page, press Deny or close it.</p>
+    <p class="muted" id="fine" hidden>Answers Claude reads are kept in your Claude conversations. You can remove the connector in Claude at any time.</p>
+    <div class="row">
+      <button class="primary" id="b-google" hidden>Sign in with Google</button>
+      <button class="primary" id="b-approve" hidden>Approve</button>
+      <button id="b-deny" hidden>Deny</button>
+      <button id="b-signout" hidden>Sign out</button>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  // Never run inside a frame (an Approve button must not be click-jacked).
+  if (window.top !== window.self) return;
+
+  var PROJECT = 'https://yplsskzukmnvdnkzlygt.supabase.co';
+  var PUBLISHABLE_KEY = 'sb_publishable_hZwchKfWmHkmwQnEcRbSMQ_iroWbwxr';   // publishable key: public by design (same as the Ledger page)
+  var FN = PROJECT + '/functions/v1/lf-live';
+  var CLAUDE_CALLBACK = 'https://claude.ai/api/mcp/auth_callback';
+  var STASH = 'lf_live_authorization_id';
+  var ID_RE = /^[A-Za-z0-9_-]{8,200}$/;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id, on) { $(id).hidden = !on; }
+  function say(text, warn) { var m = $('msg'); m.textContent = text; m.className = warn ? 'warn' : ''; }
+  function buttons(list) {
+    ['b-google', 'b-approve', 'b-deny', 'b-signout'].forEach(function (b) { show(b, list.indexOf(b) >= 0); $(b).disabled = false; });
+  }
+  function stop(text, list) { show('facts', false); show('fine', false); show('own', false); say(text, true); buttons(list || []); }
+  function toClaude(url) {
+    // Only ever leave for Claude's own callback address.
+    if (typeof url === 'string' && url.indexOf(CLAUDE_CALLBACK + '?') === 0) { window.location.assign(url); return true; }
+    stop('The sign-in service sent back an address that is not Claude\'s. Nothing was approved from here. Close this page.');
+    return false;
+  }
+  show('card', true);
+
+  if (!window.supabase || !window.supabase.createClient) { stop('This page could not load. Try again in a moment.'); return; }
+  var sb = window.supabase.createClient(PROJECT, PUBLISHABLE_KEY,
+    { auth: { storageKey: 'ledger_sbauth_v1', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  if (!sb.auth.oauth || !sb.auth.oauth.getAuthorizationDetails) { stop('This page could not load. Try again in a moment.'); return; }
+
+  // The id arrives in the query; it is kept in this tab while the browser goes to Google and back.
+  var authId = new URLSearchParams(window.location.search).get('authorization_id') || '';
+  try {
+    if (ID_RE.test(authId)) window.sessionStorage.setItem(STASH, authId);
+    else authId = window.sessionStorage.getItem(STASH) || '';
+  } catch (e) { /* storage blocked: the query value alone still works for a signed-in browser */ }
+  if (!ID_RE.test(authId)) { stop('Open this page from Claude: add the LF Live connector there and press Connect.'); return; }
+
+  $('b-google').onclick = function () {
+    $('b-google').disabled = true;
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } })
+      .then(function (r) { if (r.error) stop('Google sign-in could not start. Try again.', ['b-google']); });
+  };
+  $('b-signout').onclick = function () {
+    sb.auth.signOut({ scope: 'local' }).then(function () { window.location.reload(); });
+  };
+
+  function decide(action) {
+    $('b-approve').disabled = true; $('b-deny').disabled = true;
+    var call = action === 'approve' ? sb.auth.oauth.approveAuthorization(authId, { skipBrowserRedirect: true })
+                                    : sb.auth.oauth.denyAuthorization(authId, { skipBrowserRedirect: true });
+    call.then(function (r) {
+      try { window.sessionStorage.removeItem(STASH); } catch (e) { /* nothing to clear */ }
+      if (r.error || !r.data || !r.data.redirect_url) { stop('That did not go through. Go back to Claude and press Connect again.', ['b-signout']); return; }
+      toClaude(r.data.redirect_url);
+    }, function () { stop('That did not go through. Go back to Claude and press Connect again.', ['b-signout']); });
+  }
+  $('b-approve').onclick = function () { decide('approve'); };
+  $('b-deny').onclick = function () { decide('deny'); };
+
+  function start() {
+    sb.auth.getSession().then(function (s) {
+      var session = s && s.data ? s.data.session : null;
+      if (!session) { say('Sign in with your company Google account to connect Claude to LF Live.'); buttons(['b-google']); return; }
+      $('f-email').textContent = (session.user && session.user.email) || '';
+      // 1. Is this account set up for LF Live? (The function decides again on every call; this is for a clear answer here.)
+      fetch(FN + '/allowed', { headers: { Authorization: 'Bearer ' + session.access_token }, cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : { allowed: false, reason: 'unreachable' }; })
+        .then(function (a) {
+          if (!a || a.allowed !== true) {
+            var why = a && a.reason === 'sign_in_method'
+              ? 'This sign-in is not enough for LF Live. Sign out, then sign in with your company Google account.'
+              : (a && a.reason === 'unreachable' ? 'LF Live could not be reached. Try again in a moment.'
+              : 'This account is not set up for LF Live.');
+            var as = $('f-email').textContent;
+            stop((as ? 'Signed in as ' + as + '. ' : '') + why, ['b-signout']); return;
+          }
+          // 2. What exactly is asking?
+          return sb.auth.oauth.getAuthorizationDetails(authId).then(function (r) {
+            if (r.error || !r.data) { stop('This connect request has expired. Go back to Claude and press Connect again.', ['b-signout']); return; }
+            var d = r.data;
+            if (d.redirect_url && !d.client) {
+              // Supabase remembers an earlier approval. Still wait for a click; never continue on its own.
+              $('f-app').textContent = 'LF Live (approved before on this account)';
+              $('f-redirect').textContent = CLAUDE_CALLBACK;
+              show('facts', true); show('fine', true); show('own', true);
+              say('You approved this before. Continue to reconnect Claude.');
+              buttons(['b-approve', 'b-signout']);
+              $('b-approve').textContent = 'Continue';
+              $('b-approve').onclick = function () { $('b-approve').disabled = true; toClaude(d.redirect_url); };
+              return;
+            }
+            var client = d.client || {};
+            if (client.id !== a.client_id || d.redirect_uri !== CLAUDE_CALLBACK) {
+              stop('This request is not from the LF Live connector, so it cannot be approved here. Close this page.', ['b-deny', 'b-signout']);
+              return;
+            }
+            if (d.user && d.user.email) $('f-email').textContent = d.user.email;
+            $('f-app').textContent = client.name || 'LF Live';
+            $('f-redirect').textContent = d.redirect_uri;
+            show('facts', true); show('fine', true); show('own', true);
+            say('Claude is asking to connect to LF Live.');
+            buttons(['b-approve', 'b-deny', 'b-signout']);
+          });
+        })
+        .catch(function () { stop('Something went wrong. Go back to Claude and press Connect again.', ['b-signout']); });
+    });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

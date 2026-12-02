@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-tXYuUoul.js";var t=async t=>(await e()).read(`/me/desk`,{},t),n=async t=>(await e()).write(`/me/desk/task`,t),r=async t=>(await e()).read(`/me/owners`,{},t),i=async t=>(await e()).read(`/me/crm`,{},t);export{i as crmHome,t as deskRead,n as deskTask,r as meOwners};

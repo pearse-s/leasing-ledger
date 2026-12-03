@@ -8,7 +8,7 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + '30a7e9bf5c';
+var CACHE = PREFIX + 'd57d3a3a80';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
@@ -23,8 +23,8 @@ var SHELL = [
   "/leasing-ledger/next/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
   "/leasing-ledger/next/assets/grants-poEHMQQY.js",
   "/leasing-ledger/next/assets/hashParam-CupOhp0b.js",
-  "/leasing-ledger/next/assets/identity-vzs269nr.js",
-  "/leasing-ledger/next/assets/index-DDZBeHMl.js",
+  "/leasing-ledger/next/assets/identity-DHagQBDE.js",
+  "/leasing-ledger/next/assets/index-CNR28d8M.js",
   "/leasing-ledger/next/assets/index-DaXcFS0u.css",
   "/leasing-ledger/next/assets/jsx-runtime-lTuChwRC.js",
   "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
@@ -35,7 +35,7 @@ var SHELL = [
   "/leasing-ledger/next/assets/rolldown-runtime-BWaJ3C7D.js",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-400-normal-DPhJBilQ.woff2",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-500-normal-rf9C4Thp.woff2",
-  "/leasing-ledger/next/assets/scope-BP5NV1Qe.js",
+  "/leasing-ledger/next/assets/scope-DqCLG74A.js",
   "/leasing-ledger/next/assets/screenShape-Da0TQ1F4.js",
   "/leasing-ledger/next/assets/screens-2ITUkdvS.js",
   "/leasing-ledger/next/assets/store-BgtxhDFV.js",

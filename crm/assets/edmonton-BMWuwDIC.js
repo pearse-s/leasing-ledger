@@ -1,0 +1,1 @@
+var e=`America/Regina`,t=new Intl.DateTimeFormat(`en-CA`,{timeZone:e}),n=e=>t.format(typeof e==`object`?e:new Date(e)),r=()=>n(Date.now()),i=e=>a(e,1),a=(e,t)=>new Date(Date.parse(`${e}T12:00:00Z`)+t*864e5).toISOString().slice(0,10);new Intl.DateTimeFormat(`en-CA`,{timeZone:e,hour:`2-digit`,minute:`2-digit`,hourCycle:`h23`});export{i as a,r as i,a as n,n as r,e as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-lTuChwRC.js";import{o as t}from"./NoteSheet-BKbGRDh-.js";import{a as n}from"./StatusChip-QVCMg-Ty.js";import{t as r}from"./DayColumns-33Ew8Xuc.js";var i=e();function a({lay:e,onTour:a,onEmpty:o}){let s=e(n,t()?4:2);return(0,i.jsx)(r,{columns:[s.column],hours:s.hours,onTour:a,onEmpty:o})}export{a as TeamDayGrid};

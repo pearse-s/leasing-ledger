@@ -1,0 +1,1 @@
+var e=function(){if(typeof self<`u`)return self;if(typeof window<`u`)return window;if(typeof global<`u`)return global;throw Error(`unable to locate global object`)}();e.fetch;var t=e.fetch.bind(e);e.Headers,e.Request,e.Response;export{t as default};

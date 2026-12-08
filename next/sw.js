@@ -8,39 +8,39 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + 'a840815751';
+var CACHE = PREFIX + '8ad8c9ced4';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
-  "/leasing-ledger/next/assets/QueryClientProvider-AZThsBPM.js",
-  "/leasing-ledger/next/assets/adapters-tXYuUoul.js",
-  "/leasing-ledger/next/assets/client-BMTrdT2F.js",
+  "/leasing-ledger/next/assets/QueryClientProvider-BUorxAbp.js",
+  "/leasing-ledger/next/assets/adapters-CA1lxCk7.js",
+  "/leasing-ledger/next/assets/client-DnmqmFJC.js",
   "/leasing-ledger/next/assets/cn-DshiDXkU.js",
-  "/leasing-ledger/next/assets/createLucideIcon-dpyInQuO.js",
+  "/leasing-ledger/next/assets/createLucideIcon-CGSCXUn7.js",
   "/leasing-ledger/next/assets/entryMark-D2eIz8Bd.js",
   "/leasing-ledger/next/assets/fraunces-display-500-C6_ug22j.woff2",
   "/leasing-ledger/next/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
   "/leasing-ledger/next/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
   "/leasing-ledger/next/assets/grants-poEHMQQY.js",
-  "/leasing-ledger/next/assets/hashParam-CupOhp0b.js",
-  "/leasing-ledger/next/assets/identity-DHagQBDE.js",
+  "/leasing-ledger/next/assets/hashParam-BLGnqniT.js",
+  "/leasing-ledger/next/assets/identity-De0OR7WO.js",
   "/leasing-ledger/next/assets/index-8hGPEPKF.css",
-  "/leasing-ledger/next/assets/index-CAWEf6rr.js",
-  "/leasing-ledger/next/assets/jsx-runtime-lTuChwRC.js",
+  "/leasing-ledger/next/assets/index-CAfkkDCK.js",
+  "/leasing-ledger/next/assets/jsx-runtime-LKYXHABd.js",
   "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
-  "/leasing-ledger/next/assets/mutation-CjpjUsm8.js",
+  "/leasing-ledger/next/assets/mutation-CBkh_ogG.js",
   "/leasing-ledger/next/assets/persistLink-D1lCK6tE.js",
   "/leasing-ledger/next/assets/preload-helper-BgGd1xQk.js",
-  "/leasing-ledger/next/assets/react-CaKr0epQ.js",
-  "/leasing-ledger/next/assets/rolldown-runtime-BWaJ3C7D.js",
+  "/leasing-ledger/next/assets/react-DlmbjZJV.js",
+  "/leasing-ledger/next/assets/rolldown-runtime-XKyaHtl9.js",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-400-normal-DPhJBilQ.woff2",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-500-normal-rf9C4Thp.woff2",
-  "/leasing-ledger/next/assets/scope-DqCLG74A.js",
+  "/leasing-ledger/next/assets/scope-aBv6Swxj.js",
   "/leasing-ledger/next/assets/screenShape-Da0TQ1F4.js",
-  "/leasing-ledger/next/assets/screens-2ITUkdvS.js",
-  "/leasing-ledger/next/assets/store-BgtxhDFV.js",
+  "/leasing-ledger/next/assets/screens-V4yzFOHh.js",
+  "/leasing-ledger/next/assets/store-CPN-o217.js",
   "/leasing-ledger/next/assets/tabs-SOIn29r0.js",
-  "/leasing-ledger/next/assets/useQuery-CwQtLWUu.js",
+  "/leasing-ledger/next/assets/useQuery-CtcyxWav.js",
   "/leasing-ledger/next/theme-init.js"
 ];
 

@@ -1,0 +1,1 @@
+import{i as e,t}from"./react-sySUN5R7.js";var n=e(t(),1);function r(e){let t=e,r=new Set,i=()=>t,a=e=>(r.add(e),()=>{r.delete(e)});return{get:i,set:e=>{let n=typeof e==`function`?e(t):e;if(!Object.is(n,t)){t=n;for(let e of[...r])e()}},subscribe:a,use:()=>(0,n.useSyncExternalStore)(a,i,i)}}export{r as t};

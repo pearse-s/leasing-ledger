@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{t}from"./react-DlmbjZJV.js";var n=e(t(),1);function r(e){let t=e,r=new Set,i=()=>t,a=e=>(r.add(e),()=>{r.delete(e)});return{get:i,set:e=>{let n=typeof e==`function`?e(t):e;if(!Object.is(n,t)){t=n;for(let e of[...r])e()}},subscribe:a,use:()=>(0,n.useSyncExternalStore)(a,i,i)}}export{r as t};

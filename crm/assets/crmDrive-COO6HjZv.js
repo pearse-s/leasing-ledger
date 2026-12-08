@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-BvwO6-dC.js";var t=async(t,n)=>(await e()).read(`/me/crm/files`,t,n),n=async t=>(await e()).read(`/me/crm/drive-health`,{},t),r=async t=>(await e()).write(`/me/crm/drive-link`,t);export{t as crmDriveFiles,n as crmDriveHealth,r as crmDriveLink};

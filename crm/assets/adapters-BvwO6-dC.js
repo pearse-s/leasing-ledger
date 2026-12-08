@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/live-Be-r5868.js","assets/client-CsAGS9xJ.js","assets/preload-helper-4oXtt0XQ.js"])))=>i.map(i=>d[i]);
+import{t as e}from"./preload-helper-4oXtt0XQ.js";var t;function n(){return t??=e(()=>import(`./live-Be-r5868.js`).then(e=>e.live),__vite__mapDeps([0,1,2])),t}export{n as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./react-sySUN5R7.js";import{t}from"./adapters-BvwO6-dC.js";var n=e({crmHome:()=>i,meOwners:()=>r}),r=async e=>(await t()).read(`/me/owners`,{},e),i=async e=>(await t()).read(`/me/crm`,{},e);export{n,i as t};

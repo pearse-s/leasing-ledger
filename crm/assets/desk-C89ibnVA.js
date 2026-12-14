@@ -1,1 +1,0 @@
-import{t as e}from"./adapters-BvwO6-dC.js";var t=async t=>(await e()).read(`/me/owners`,{},t),n=async t=>(await e()).read(`/me/crm`,{},t);export{n as crmHome,t as meOwners};

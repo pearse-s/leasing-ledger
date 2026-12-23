@@ -8,14 +8,14 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + '11acb988ba';
+var CACHE = PREFIX + 'f09a141868';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
   "/leasing-ledger/next/assets/QueryClientProvider-BUorxAbp.js",
   "/leasing-ledger/next/assets/adapters-CA1lxCk7.js",
   "/leasing-ledger/next/assets/client-DnmqmFJC.js",
-  "/leasing-ledger/next/assets/cn-DO1ScMLk.js",
+  "/leasing-ledger/next/assets/cn-BM2X3dRZ.js",
   "/leasing-ledger/next/assets/createLucideIcon-CGSCXUn7.js",
   "/leasing-ledger/next/assets/entryMark-DSlBfIiA.js",
   "/leasing-ledger/next/assets/fraunces-display-500-C6_ug22j.woff2",
@@ -24,8 +24,8 @@ var SHELL = [
   "/leasing-ledger/next/assets/grants-poEHMQQY.js",
   "/leasing-ledger/next/assets/hashParam-Fga9Qsyo.js",
   "/leasing-ledger/next/assets/identity-De0OR7WO.js",
-  "/leasing-ledger/next/assets/index-BvxHIRmq.css",
-  "/leasing-ledger/next/assets/index-DG8q0zWN.js",
+  "/leasing-ledger/next/assets/index-DER7JvMr.js",
+  "/leasing-ledger/next/assets/index-H2EkCZWF.css",
   "/leasing-ledger/next/assets/jsx-runtime-LKYXHABd.js",
   "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
   "/leasing-ledger/next/assets/mutation-CBkh_ogG.js",

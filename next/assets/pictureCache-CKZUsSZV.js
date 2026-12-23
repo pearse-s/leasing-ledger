@@ -1,0 +1,1 @@
+var e=`ledger-site-pictures`,t=0,n=new Set,r=()=>t;function i(e){n.add(e)}function a(){t++;for(let e of n)e();typeof caches<`u`&&caches.delete(e).catch(e=>console.warn(`[site-map] the kept pictures could not be removed`,e))}export{a as i,i as n,r,e as t};

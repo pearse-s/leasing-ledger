@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-DS_VB1zU.js";var t=async t=>(await e()).read(`/mail/counts`,{},t),n=async t=>(await e()).read(`/mail/sync-status`,{},t);export{t as mailCounts,n as mailSyncStatus};

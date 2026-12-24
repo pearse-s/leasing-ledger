@@ -8,7 +8,7 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + '8f70656338';
+var CACHE = PREFIX + 'ff3d672451';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
@@ -24,8 +24,8 @@ var SHELL = [
   "/leasing-ledger/next/assets/grants-poEHMQQY.js",
   "/leasing-ledger/next/assets/hashParam-Fga9Qsyo.js",
   "/leasing-ledger/next/assets/identity-De0OR7WO.js",
-  "/leasing-ledger/next/assets/index-BLTto_XZ.js",
-  "/leasing-ledger/next/assets/index-CZfUzNrq.css",
+  "/leasing-ledger/next/assets/index-2rCtaYum.css",
+  "/leasing-ledger/next/assets/index-BykFSziz.js",
   "/leasing-ledger/next/assets/jsx-runtime-LKYXHABd.js",
   "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
   "/leasing-ledger/next/assets/mutation-CBkh_ogG.js",

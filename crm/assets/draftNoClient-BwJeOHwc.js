@@ -1,0 +1,1 @@
+import"./config-hqjoHFug.js";var e=()=>!1,t=(t,n=e())=>t.client?`Claude wrote this one: open it from its record in the CRM.`:t.is_reply?`Claude wrote this reply: open its conversation to finish it.`:n?`Claude wrote this one: open it with Write, New email, Draft with Claude, under Earlier.`:`Claude wrote this one: finish it in Gmail.`;export{e as n,t};

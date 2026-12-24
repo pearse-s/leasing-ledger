@@ -1,0 +1,1 @@
+function e(e,t){e.key===`Enter`&&(e.ctrlKey||e.metaKey?(e.preventDefault(),e.repeat||t()):e.repeat&&e.target?.tagName===`BUTTON`&&e.preventDefault())}var t=(e,t)=>{let n=e.length-1+t;return`To ${e[0]??`no one yet`}${n>0?` and ${n} ${n===1?`other`:`others`}`:``}. Enter sends it.`};export{t as n,e as t};

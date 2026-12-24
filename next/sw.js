@@ -8,13 +8,13 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + 'e9acb4b1f2';
+var CACHE = PREFIX + '1447db58f3';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
   "/leasing-ledger/next/assets/QueryClientProvider-BUorxAbp.js",
-  "/leasing-ledger/next/assets/adapters-DMxjzv9g.js",
-  "/leasing-ledger/next/assets/client-BmcuQob7.js",
+  "/leasing-ledger/next/assets/adapters-CrS8dvbC.js",
+  "/leasing-ledger/next/assets/client-jv2mvFg7.js",
   "/leasing-ledger/next/assets/cn-D40wHm65.js",
   "/leasing-ledger/next/assets/createLucideIcon-CGSCXUn7.js",
   "/leasing-ledger/next/assets/entryMark-DSlBfIiA.js",
@@ -24,8 +24,8 @@ var SHELL = [
   "/leasing-ledger/next/assets/grants-poEHMQQY.js",
   "/leasing-ledger/next/assets/hashParam-Fga9Qsyo.js",
   "/leasing-ledger/next/assets/identity-De0OR7WO.js",
-  "/leasing-ledger/next/assets/index-DtRpb97Z.css",
-  "/leasing-ledger/next/assets/index-b7pAmq7N.js",
+  "/leasing-ledger/next/assets/index-Bur23frA.js",
+  "/leasing-ledger/next/assets/index-DNSDama-.css",
   "/leasing-ledger/next/assets/jsx-runtime-LKYXHABd.js",
   "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
   "/leasing-ledger/next/assets/mutation-CBkh_ogG.js",
@@ -35,9 +35,9 @@ var SHELL = [
   "/leasing-ledger/next/assets/rolldown-runtime-XKyaHtl9.js",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-400-normal-DPhJBilQ.woff2",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-500-normal-rf9C4Thp.woff2",
-  "/leasing-ledger/next/assets/scope-EQRZAmRv.js",
+  "/leasing-ledger/next/assets/scope-BS9QkxpE.js",
   "/leasing-ledger/next/assets/screenShape-Da0TQ1F4.js",
-  "/leasing-ledger/next/assets/screens-BzboyISS.js",
+  "/leasing-ledger/next/assets/screens-DDm3Dlps.js",
   "/leasing-ledger/next/assets/store-CPN-o217.js",
   "/leasing-ledger/next/assets/tabs-SOIn29r0.js",
   "/leasing-ledger/next/assets/useQuery-CtcyxWav.js",

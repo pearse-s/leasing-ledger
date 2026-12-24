@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-Dd9KyYQn.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

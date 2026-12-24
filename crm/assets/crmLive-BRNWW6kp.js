@@ -1,0 +1,1 @@
+var e=e=>e===`won`||e===`nurture`||e===`lost`;function t(t,n){let r=new Set(n?.prospects_with_projects??[]);return t.filter(t=>!e(t.stage)&&!t.archived&&!r.has(t.id)).length+(n?.projects.filter(t=>!e(t.stage)&&!t.archived).length??0)}export{t};

@@ -1,0 +1,1 @@
+import{jn as e}from"./index-DPX49ZxL.js";var t=async(t,n)=>(await e()).read(`/me/crm/ai/jobs`,t,n),n=async(t,n)=>(await e()).read(`/me/crm/lease-to-keys`,t,n),r=async t=>(await e()).write(`/me/crm/project/item/run`,t),i=async t=>(await e()).write(`/me/crm/ai/job/approve`,t);export{r as crmItemRun,i as crmJobApprove,t as crmJobs,n as crmLeaseToKeys};

@@ -1,0 +1,1 @@
+import{jn as e}from"./index-DPX49ZxL.js";var t=async t=>(await e()).read(`/mail/counts`,{},t),n=async t=>(await e()).read(`/mail/sync-status`,{},t);export{t as mailCounts,n as mailSyncStatus};

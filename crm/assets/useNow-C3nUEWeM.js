@@ -1,0 +1,1 @@
+import{i as e,t}from"./react-sySUN5R7.js";var n=e(t(),1);function r(e,t,n=typeof window>`u`?void 0:window){let r=setInterval(t,e);return n?.addEventListener(`focus`,t),()=>{clearInterval(r),n?.removeEventListener(`focus`,t)}}function i(e=6e4){let[t,i]=(0,n.useState)(()=>Date.now());return(0,n.useEffect)(()=>r(e,()=>i(Date.now())),[e]),t}export{i as t};

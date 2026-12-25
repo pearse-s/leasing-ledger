@@ -1,0 +1,1 @@
+var e=[`no`,`one`,`two`,`three`,`four`,`five`,`six`,`seven`,`eight`,`nine`],t=t=>e[t]??t.toLocaleString(`en-CA`),n=e=>e&&e[0].toUpperCase()+e.slice(1);export{n,t};

@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-Cb5Dizqi.js";var t=async t=>(await e()).read(`/sync-status`,{},t),n=async()=>(await e()).write(`/sync`,{});export{n as startSync,t as syncStatus};

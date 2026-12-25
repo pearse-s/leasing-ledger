@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-Cb5Dizqi.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

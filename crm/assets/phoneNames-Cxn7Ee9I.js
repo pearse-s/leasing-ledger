@@ -1,0 +1,1 @@
+import{i as e,t}from"./react-sySUN5R7.js";import{M as n,O as r}from"./crmReads-CpTq70zQ.js";var i=e(t(),1);function a(e){let t=r(e).data?.owners,a=n(!0,!1,e).data?.prospects;return(0,i.useMemo)(()=>new Map([...(t??[]).map(e=>[`owner:${e.owner_id}`,e.name]),...(a??[]).map(e=>[`prospect:${e.id}`,e.name])]),[t,a])}export{a as t};

@@ -1,0 +1,1 @@
+var e={neutral:`text-muted-foreground`,ok:`text-status-ok-fg`,info:`text-status-info-fg`,warn:`text-status-warn-fg`,bad:`text-status-bad-fg`},t=t=>e[t];export{t};

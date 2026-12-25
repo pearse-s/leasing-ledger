@@ -1,0 +1,1 @@
+import{i as e,t}from"./react-sySUN5R7.js";var n=e(t(),1);function r(e){let t=`(min-width: ${e}px)`,[r,i]=(0,n.useState)(()=>typeof matchMedia>`u`||matchMedia(t).matches);return(0,n.useEffect)(()=>{if(typeof matchMedia>`u`)return;let e=matchMedia(t),n=()=>i(e.matches);return n(),e.addEventListener(`change`,n),()=>e.removeEventListener(`change`,n)},[t]),r}export{r as t};

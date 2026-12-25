@@ -8,38 +8,30 @@
    to this device), and a tap focuses an open app tab (moving it to the payload's url) or opens one. The url is kept
    inside the app: a relative one ('#/alerts') resolves against BASE; any other url keeps only a '#/<route>' hash. */
 var PREFIX = 'ledger-next-shell-';
-var CACHE = PREFIX + 'db20fc70da';
+var CACHE = PREFIX + 'd3b0a3438c';
 var BASE = '/leasing-ledger/next/';
 var SHELL = [
   "/leasing-ledger/next/",
   "/leasing-ledger/next/assets/QueryClientProvider-BUorxAbp.js",
-  "/leasing-ledger/next/assets/adapters-D6xqug8K.js",
-  "/leasing-ledger/next/assets/client-D2Y53Zjm.js",
-  "/leasing-ledger/next/assets/cn-B6nY9Lqp.js",
-  "/leasing-ledger/next/assets/createLucideIcon-CGSCXUn7.js",
+  "/leasing-ledger/next/assets/adapters-_9TJpCP1.js",
   "/leasing-ledger/next/assets/entryMark-DSlBfIiA.js",
   "/leasing-ledger/next/assets/fraunces-display-500-C6_ug22j.woff2",
   "/leasing-ledger/next/assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
   "/leasing-ledger/next/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2",
-  "/leasing-ledger/next/assets/grants-poEHMQQY.js",
   "/leasing-ledger/next/assets/hashParam-Fga9Qsyo.js",
   "/leasing-ledger/next/assets/identity-De0OR7WO.js",
-  "/leasing-ledger/next/assets/index-CKK-_vDy.js",
-  "/leasing-ledger/next/assets/index-DaENYf1h.css",
+  "/leasing-ledger/next/assets/index-Oy_wcZ7A.css",
+  "/leasing-ledger/next/assets/index-rRXDHHjN.js",
   "/leasing-ledger/next/assets/jsx-runtime-LKYXHABd.js",
-  "/leasing-ledger/next/assets/loadingAnnounce-BWj7EDCu.js",
-  "/leasing-ledger/next/assets/mutation-CBkh_ogG.js",
   "/leasing-ledger/next/assets/persistLink-D1lCK6tE.js",
   "/leasing-ledger/next/assets/preload-helper-BgGd1xQk.js",
   "/leasing-ledger/next/assets/react-DlmbjZJV.js",
   "/leasing-ledger/next/assets/rolldown-runtime-XKyaHtl9.js",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-400-normal-DPhJBilQ.woff2",
   "/leasing-ledger/next/assets/schibsted-grotesk-latin-500-normal-rf9C4Thp.woff2",
-  "/leasing-ledger/next/assets/scope-B_QDqzlF.js",
   "/leasing-ledger/next/assets/screenShape-Da0TQ1F4.js",
-  "/leasing-ledger/next/assets/screens-7TmyxJw1.js",
+  "/leasing-ledger/next/assets/screens-wdYR5k4i.js",
   "/leasing-ledger/next/assets/store-CPN-o217.js",
-  "/leasing-ledger/next/assets/tabs-SOIn29r0.js",
   "/leasing-ledger/next/assets/useQuery-CtcyxWav.js",
   "/leasing-ledger/next/theme-init.js"
 ];

@@ -1,0 +1,1 @@
+import{Fn as e}from"./index-BkxmRTl3.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

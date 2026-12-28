@@ -1,1 +1,0 @@
-import{r as e}from"./edmonton-BMWuwDIC.js";var t=(t,n)=>t?Math.round((Date.parse(`${n}T12:00:00Z`)-Date.parse(`${e(t)}T12:00:00Z`))/864e5):null;export{t};

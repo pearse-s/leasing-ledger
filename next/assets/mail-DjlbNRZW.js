@@ -1,1 +1,0 @@
-import{t as e}from"./adapters-CrS8dvbC.js";var t=async(t,n)=>(await e()).read(`/mail/find`,{q:t},n);export{t as mailFind};

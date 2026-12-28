@@ -1,1 +1,0 @@
-var e=`https://yplsskzukmnvdnkzlygt.supabase.co/functions/v1/dashboard`,t=`https://yplsskzukmnvdnkzlygt.supabase.co/functions/v1/crm-assistant`,n=`live`;export{t as n,n as r,e as t};

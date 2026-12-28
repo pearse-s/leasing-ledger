@@ -1,1 +1,0 @@
-import{t as e}from"./adapters-DS_VB1zU.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

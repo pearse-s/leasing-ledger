@@ -1,0 +1,1 @@
+import{Fn as e}from"./index-CTy-wbck.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

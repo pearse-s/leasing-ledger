@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-Cwho1soc.js";import"./desk-7rB-yoGO.js";var t=async(t,n)=>(await e()).read(`/me/crm/search`,{q:t},n);export{t as crmSearch};

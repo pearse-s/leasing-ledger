@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-COQnYV8f.js";import{rt as t}from"./index-Ck2eNCOa.js";import{t as n}from"./StatusChip-BHASF5lF.js";var r=e();function i({children:e,testId:i,tone:a}){return(0,r.jsx)(`span`,{"data-testid":i,className:t(`rounded-md border px-1.5 text-xs`,a?n[a]:`border-border`),children:e})}export{i as t};

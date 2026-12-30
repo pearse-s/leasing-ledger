@@ -1,0 +1,22 @@
+{
+  "id": "/leasing-ledger/crm/",
+  "name": "Live Furnished CRM",
+  "short_name": "CRM",
+  "description": "Live Furnished's CRM: owners, prospects, tasks and mail.",
+  "start_url": "/leasing-ledger/crm/",
+  "scope": "/leasing-ledger/crm/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "short_name": "Today", "url": "/leasing-ledger/crm/#/crm", "icons": [{ "src": "icons/shortcut-today.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Add task", "short_name": "Add task", "url": "/leasing-ledger/crm/#/crm?new=task", "icons": [{ "src": "icons/shortcut-task.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Add note", "short_name": "Add note", "url": "/leasing-ledger/crm/#/crm?new=note", "icons": [{ "src": "icons/shortcut-note.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Search", "short_name": "Search", "url": "/leasing-ledger/crm/#/search", "icons": [{ "src": "icons/shortcut-search.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}

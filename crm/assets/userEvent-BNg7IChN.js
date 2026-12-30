@@ -1,0 +1,1 @@
+import{Yn as e}from"./index-BeagCiSq.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

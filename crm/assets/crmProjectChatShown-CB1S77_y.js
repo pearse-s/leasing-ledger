@@ -1,0 +1,1 @@
+import{t as e}from"./store-C20v3n0s.js";import{Pn as t}from"./index-BeagCiSq.js";import{X as n}from"./crmReads-Bo8q5fyQ.js";var r=e(null),i=e(new Set);function a(e){let r=n(!!e),a=i.use();return!!e&&(r||a.has(`${t()?.email??``}|${e}`))}export{r as n,a as r,i as t};

@@ -1,0 +1,1 @@
+import{Pn as e}from"./index-Dd61E6PV.js";var t=async(t,n)=>(await e()).read(`/me/crm/mail-client`,t,n),n=async t=>(await e()).write(`/me/crm/mail-client`,t);export{t as mailClient,n as mailClientSave};

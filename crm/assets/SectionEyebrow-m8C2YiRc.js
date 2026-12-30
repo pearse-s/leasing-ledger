@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-COQnYV8f.js";import{W as t}from"./index-Dd61E6PV.js";var n=e(),r=`text-[11px] font-semibold uppercase tracking-[.06em] text-muted-foreground`;function i({children:e,className:i}){return(0,n.jsx)(`h3`,{className:t(r,i),children:e})}export{i as n,r as t};

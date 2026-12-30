@@ -1,0 +1,1 @@
+var e=(e,t)=>t-(Date.parse(e)||0)>12096e5,t=(t,n)=>t.filter(t=>t.mine&&t.needs_reply&&!e(t.last_at,n)).length;function n(...e){let t=e.filter(e=>e!==null);return t.length?`${t.reduce((e,t)=>e+parseInt(t,10),0)}${t.some(e=>e.endsWith(`+`))?`+`:``}`:null}export{e as n,t as r,n as t};

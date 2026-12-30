@@ -1,0 +1,1 @@
+function e(e,t){t.send()}export{e as t};

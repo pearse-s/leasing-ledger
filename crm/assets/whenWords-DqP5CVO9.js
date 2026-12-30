@@ -1,0 +1,1 @@
+import{a as e}from"./edmonton--szQmZPy.js";import{Ct as t,Dt as n}from"./index-C1WUnHuy.js";import{l as r,r as i}from"./dayWords-BcK5Vn8h.js";var a=[`Sun`,`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`];function o(o,s){if(!o||Number.isNaN(Date.parse(o)))return``;let c=e(o),l=-i(c,e(s));return l<=0?n(o):l<7?a[r(c)]:t(o)}export{o as t};

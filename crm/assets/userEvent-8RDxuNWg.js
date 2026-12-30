@@ -1,0 +1,1 @@
+import{vn as e}from"./index-C1WUnHuy.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

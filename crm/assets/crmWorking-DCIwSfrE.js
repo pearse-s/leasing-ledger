@@ -1,0 +1,1 @@
+import{Pn as e}from"./index-BPDS6cRA.js";var t=async t=>(await e()).read(`/me/crm/working`,{},t),n=async t=>(await e()).write(`/me/crm/working/seen`,{until:t});export{t as crmWorking,n as crmWorkingSeen};

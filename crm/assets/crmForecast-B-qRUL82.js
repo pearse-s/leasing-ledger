@@ -1,0 +1,1 @@
+import{Pn as e}from"./index-BPDS6cRA.js";var t=async(t,n)=>(await e()).read(`/me/crm/forecast`,t,n);export{t as crmForecast};

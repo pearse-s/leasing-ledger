@@ -1,0 +1,1 @@
+var e=(e,t)=>`#/crm?view=building&property=${e}${t==null?``:`&owner=${t}`}`,t=e=>e&&/^[1-9]\d{0,17}$/.test(e)?Number(e):null;export{t as n,e as t};

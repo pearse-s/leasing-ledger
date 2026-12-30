@@ -1,0 +1,1 @@
+import{Pn as e}from"./index-BPDS6cRA.js";var t=async t=>(await e()).write(`/user/event`,t);export{t as userEvent};

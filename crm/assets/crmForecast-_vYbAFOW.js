@@ -1,0 +1,1 @@
+import{qn as e}from"./index-JkCvz_9w.js";var t=async(t,n)=>(await e()).read(`/me/crm/forecast`,t,n);export{t as crmForecast};

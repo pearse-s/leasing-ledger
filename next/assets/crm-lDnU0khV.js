@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-sVqFz0Ka.js";import"./desk-DStHmRlF.js";var t=async(t,n)=>(await e()).read(`/me/crm/search`,{q:t},n);export{t as crmSearch};

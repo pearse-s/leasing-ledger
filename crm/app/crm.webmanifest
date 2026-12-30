@@ -13,6 +13,17 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "share_target": {
+    "action": "/leasing-ledger/crm/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [{ "name": "files", "accept": ["image/*", "application/pdf", ".pdf", "application/msword", ".doc", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".docx", "application/vnd.ms-excel", ".xls", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx", "application/vnd.ms-powerpoint", ".ppt", "application/vnd.openxmlformats-officedocument.presentationml.presentation", ".pptx"] }]
+    }
+  },
   "shortcuts": [
     { "name": "Today", "short_name": "Today", "url": "/leasing-ledger/crm/#/crm", "icons": [{ "src": "icons/shortcut-today.png", "sizes": "96x96", "type": "image/png" }] },
     { "name": "Add task", "short_name": "Add task", "url": "/leasing-ledger/crm/#/crm?new=task", "icons": [{ "src": "icons/shortcut-task.png", "sizes": "96x96", "type": "image/png" }] },

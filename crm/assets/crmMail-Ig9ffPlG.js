@@ -1,0 +1,1 @@
+import{qn as e}from"./index-JkCvz_9w.js";var t=async(t,n)=>(await e()).read(`/me/crm/mail-client`,t,n),n=async t=>(await e()).write(`/me/crm/mail-client`,t);export{t as mailClient,n as mailClientSave};

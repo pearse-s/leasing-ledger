@@ -1,0 +1,1 @@
+import{En as e}from"./index-CqL99eP-.js";var t=async t=>(await e()).write(`/me/crm/code`,t),n=async t=>(await e()).write(`/me/crm/code/reveal`,{id:t});export{n as codeReveal,t as codeWrite};

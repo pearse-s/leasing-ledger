@@ -1,0 +1,1 @@
+import{_ as e,a as t,c as n,d as r,f as i,h as a,l as o,o as s,s as c,u as l}from"./crmReads-DJfQKZZt.js";var u=[a,s,c,l,[`read`,`/me/crm/projects`],[`read`,`/me/crm/project`]];function d(...a){let s=a.flatMap(a=>a?a.kind===`owner`?[n(Number(a.id)),o,t]:[r(a.id),i,e(a.id)]:[]);return s.length?[...s,...u]:[]}export{d as t};

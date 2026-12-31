@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-D7NKnt0-.js";var t=async t=>(await e()).write(`/leads`,{from:t.from,to:t.to,match_keys:null});export{t as leadsRead};

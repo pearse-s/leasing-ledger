@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-D7NKnt0-.js";var t=async(t,n)=>(await e()).read(`/mail/find`,{q:t},n),n=async(t,n)=>(await e()).read(`/mail/texts`,t,n),r=async t=>(await e()).write(`/mail/texts/names`,t);export{t as mailFind,n as mailTexts,r as mailTextsNames};

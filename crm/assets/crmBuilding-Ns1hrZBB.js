@@ -1,0 +1,1 @@
+var e=(e,t)=>`#/crm?view=building&property=${e}${t==null?``:`&owner=${t}`}`,t=e=>e&&/^[1-9]\d{0,17}$/.test(e)?Number(e):null,n=(t,n)=>`${e(t,n)}&btab=updates`,r=(e,t)=>`${n(e)}&meeting=${t}`,i=(e,t,n)=>`#/owner-report?owner_id=${e}${t?`&snapshot=${t}`:``}&from=${n}`;export{n as a,t as i,i as n,r,e as t};

@@ -1,0 +1,1 @@
+import{i as e,t}from"./react-sySUN5R7.js";var n=e(t(),1);function r(e){let[t,r]=(0,n.useState)(null),[i,a]=(0,n.useState)(()=>typeof innerWidth>`u`||innerWidth>=e);return(0,n.useLayoutEffect)(()=>{if(!t)return;let n=()=>a(t.clientWidth>=e);n();let r=new ResizeObserver(n);return r.observe(t),()=>r.disconnect()},[t,e]),[(0,n.useCallback)(e=>r(e),[]),i]}export{r as t};

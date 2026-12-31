@@ -1,0 +1,1 @@
+:root{--dock:26rem}@media (width>=1536px){:root:has([data-dock] [data-wide="1"]){--dock:38rem}}@media (width>=1280px){:root:has([data-dock] [data-slot=sheet-content]:not([data-wide="2"])) body{padding-right:var(--dock)}}[data-dock]:has([data-wide="2"]){width:47.5rem}[data-dock] [data-wide="2"]{box-shadow:var(--shadow-float)}

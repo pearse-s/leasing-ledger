@@ -1,0 +1,1 @@
+import{En as e}from"./index-6MihPtxy.js";import{i as t}from"./workSignal-CU9MGGg-.js";var n=async(t,n)=>(await e()).read(`/me/crm/project/folder`,{project_id:t},n),r=async n=>t((await e()).write(`/me/crm/project/folder`,n));export{r as askProjectFolder,n as projectFolder};

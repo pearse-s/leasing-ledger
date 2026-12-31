@@ -1,1 +1,0 @@
-import{Mn as e}from"./index-DK0hsQ9X.js";var t=async(t,n)=>(await e()).read(`/me/crm/people`,{...t.kind===`all`?{}:{kind:t.kind},...t.q?{q:t.q}:{},...t.offset?{offset:t.offset}:{}},n);export{t as crmPeople};

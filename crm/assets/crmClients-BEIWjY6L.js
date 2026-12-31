@@ -1,0 +1,1 @@
+import{On as e}from"./index-Bbw0CYS8.js";var t=async t=>(await e()).write(`/me/crm/rating`,t),n=async t=>(await e()).write(`/me/crm/deal/new`,t),r=async(t,n,r,i)=>(await e()).read(`/me/crm/building`,{id:t,...n===null?{}:{owner:n},...r?{numbers:`defer`}:{}},i);export{r as crmBuilding,n as crmDealNew,t as crmRating};

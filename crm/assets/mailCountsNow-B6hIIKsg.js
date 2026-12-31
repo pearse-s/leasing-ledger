@@ -1,1 +1,0 @@
-import{t as e}from"./store-C20v3n0s.js";import{bn as t}from"./index-BsE4TZkn.js";var n=e(null),r=e=>{let r=t()?.email;r&&n.set({email:r,at:Date.now(),data:e})};export{n,r as t};

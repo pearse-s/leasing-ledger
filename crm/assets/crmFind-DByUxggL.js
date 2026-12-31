@@ -1,0 +1,1 @@
+import{On as e}from"./index-Bbw0CYS8.js";var t=async(t,n,r)=>(await e()).read(`/me/crm/search`,{q:t,part:r},n),n=async(t,n)=>(await e()).read(`/me/crm/search`,{q:t,part:`files`},n),r=async(t,n)=>await(await e()).read(`/me/crm/search`,{q:t,part:`texts`},n);export{t as crmSearch,n as crmSearchFiles,r as crmSearchTexts};

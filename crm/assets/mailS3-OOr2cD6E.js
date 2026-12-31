@@ -1,0 +1,1 @@
+import{On as e}from"./index-Bbw0CYS8.js";var t=async t=>(await e()).read(`/mail/counts`,{},t),n=async t=>(await e()).read(`/mail/sync-status`,{},t);export{t as mailCounts,n as mailSyncStatus};

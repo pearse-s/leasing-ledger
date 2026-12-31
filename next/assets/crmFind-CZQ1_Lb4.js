@@ -1,0 +1,1 @@
+import{t as e}from"./adapters-BK7TG9k2.js";var t=async(t,n,r)=>(await e()).read(`/me/crm/search`,{q:t,part:r},n);export{t as crmSearch};

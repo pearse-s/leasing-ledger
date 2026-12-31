@@ -1,0 +1,1 @@
+function e(e,t=``){if(e?.state===`not_set`)return{words:`Building not set`,set:!1};let n=e?.state===`set`?[e.project?.name,e.building?.name].map(e=>e?.trim()).find(e=>e&&e!==t.trim()):``;return n?{words:n,set:!0}:null}export{e as t};

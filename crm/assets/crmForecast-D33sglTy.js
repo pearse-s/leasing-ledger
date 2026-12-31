@@ -1,0 +1,1 @@
+import{En as e}from"./index-Bttw5PhB.js";var t=async(t,n)=>(await e()).read(`/me/crm/forecast`,t,n);export{t as crmForecast};

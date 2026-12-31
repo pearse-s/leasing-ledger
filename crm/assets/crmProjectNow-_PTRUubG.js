@@ -1,0 +1,1 @@
+import{Mt as e}from"./index-Bttw5PhB.js";var t=e=>e.stage===`onboarding`&&e.now?.step===`client`;function n(t){let n=t.early_items?.[0];return n?`${n.text}, ${n.late?`late since`:`by`} ${e(n.due_on)}`:t.next_item?.text??null}export{n,t};

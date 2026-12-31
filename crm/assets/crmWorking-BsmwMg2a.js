@@ -1,0 +1,1 @@
+import{En as e}from"./index-Bttw5PhB.js";var t=async t=>(await e()).read(`/me/crm/working`,{},t),n=async t=>(await e()).write(`/me/crm/working/seen`,{until:t});export{t as crmWorking,n as crmWorkingSeen};

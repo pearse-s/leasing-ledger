@@ -1,0 +1,1 @@
+import{En as e}from"./index-oD-Qt51C.js";import{i as t}from"./workSignal-BSAOJgJN.js";var n=async(t,n)=>(await e()).read(`/me/crm/project/job-check`,t,n),r=async t=>(await e()).write(`/me/crm/project/job-look`,t),i=async n=>t((await e()).write(`/me/crm/project/job-go`,n));export{n as jobCheck,i as jobGo,r as jobLook};
